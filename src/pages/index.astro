@@ -135,6 +135,8 @@ body {
   font: 1rem/1.6 system-ui, sans-serif;
 }
 a { color: inherit; }
+/* Ease every link hover instead of snapping. */
+a, .projects h3 { transition: color .25s ease, text-decoration-color .25s ease, text-decoration-thickness .25s ease; }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 ul { list-style: none; }
 
@@ -162,7 +164,15 @@ ul { list-style: none; }
 }
 .projects a:focus-visible { outline-offset: -8px; }
 .projects h3, .soon h3 { line-height: 1.1; font-weight: 700; }
-.projects a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+/* Always look like links: most visitors are on phones, with no hover. */
+.projects h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.projects a:hover h3 { text-decoration-thickness: 2px; }
+/* External-link icon, drawn in the title's own colour. */
+.projects h3::after {
+  content: ""; display: inline-block; width: .5em; height: .5em; margin-left: .3em; vertical-align: 0; /* centred on the lowercase letters */
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 3h7v7M21 3 10 14M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
 .projects p, .soon p { max-width: 30ch; margin: .75rem auto 0; text-wrap: balance; }
 .projects svg { display: block; width: min(15rem, 60vw); height: auto; }
 
@@ -200,8 +210,9 @@ ul { list-style: none; }
 .writing ul, .writing > p { max-width: 42rem; margin: 0 auto; padding: 0 1.5rem; }
 .writing ul { padding-top: 1rem; }
 .writing li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid #1c1e2b; }
-.writing li a { text-decoration: none; }
-.writing li a:hover { text-decoration: underline; text-underline-offset: .2em; }
+/* Underline is always there but transparent, so it can fade in on hover. */
+.writing li a { text-decoration: underline transparent; text-underline-offset: .2em; }
+.writing li a:hover { text-decoration-color: currentColor; }
 .writing li span { flex: none; color: #6e7088; font: .85rem ui-monospace, Menlo, Consolas, monospace; }
 .writing > p { padding-top: 1.25rem; padding-bottom: 4rem; }
 .writing > p a { color: #b7b8cc; text-underline-offset: .25em; }
@@ -209,5 +220,8 @@ ul { list-style: none; }
 footer { border-top: 1px solid #34374d; padding: 2rem 1.5rem 3rem; }
 footer p { max-width: 42rem; margin: 0 auto; color: #8b8da3; font-size: .9rem; }
 
-@media (prefers-reduced-motion: reduce) { .spin { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .spin { animation: none; }
+  a, .projects h3 { transition: none; }
+}
 </style>
