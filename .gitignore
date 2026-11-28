@@ -5,3 +5,4 @@ dist/
 .env.local
 .env.*.local
 project-exploration.research.md
+/.history
