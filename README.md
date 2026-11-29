@@ -21,6 +21,7 @@ bun run check     # type-check
 - `src/components/YinampSpectrum.astro`: the LED visualizer on the Yinamp card, ported from Yinamp itself.
 - `src/layouts/Base.astro`: shared `<head>` (title, description, canonical and social tags).
 - `public/mark.svg`: the infinity mark, shown above the name and on the OG image. `public/favicon.svg` is the earlier head-meets-tail mark on a dark tile, kept because it reads better at tab size.
+  - Any SVG shown through `<img>` needs `width` and `height` on its root `<svg>`. Without them Safari sizes the image from the `viewBox`, and a `viewBox` in small units (like −1 to 1) comes out 0×0 and shows as broken. Keep the `<img>` width and height equal to the root's.
 - `public/og.png`: the social preview image. Edit `scripts/og.html`, then run `bun scripts/og.ts` to render it (needs Chrome).
 - `src/pages/sitemap.xml.ts`, `src/pages/robots.txt.ts`: sitemap and robots, built from `SITE_URL`.
 - `src/components/Analytics.astro`: GoatCounter, loaded in production builds only.
