@@ -7,6 +7,10 @@ if (!site) throw new Error('SITE_URL is not set. Put it in .env, e.g. SITE_URL=h
 
 export default defineConfig({
   site,
+  vite: {
+    // inline most css to speedup first load
+    build: { assetsInlineLimit: 8 * 1024 },
+  },
   env: {
     schema: {
       SITE_NAME: envField.string({ context: 'server', access: 'public' }),
